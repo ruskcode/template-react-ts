@@ -1,23 +1,47 @@
 # React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and ESLint.
+## 核心依赖
+`vite` 
+- 开发服务器 热更新  
+- 点击package.json的dev命令本地启动项目  
+---
+`react` 
+- 前端框架 组件内响应式更新  
+- 使用jsx语法写页面并响应式更新  
 
-Currently, two official plugins are available:
+`tailwind` 
+- 简化css  
+- css不需要单独分文件写  
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+`antd` 
+- ui框架  
+- 页面上展示现成的卡片|按钮|标签|灰色文字  
+---
+`axios` 
+- 向后端发送请求  
 
-## React Compiler
+`zustand` 
+- 跨组件状态同步  
+- 在a文件发送请求并记录失败原因, 在b文件展示失败原因  
+---
+`ts` 
+- 类型检查  
+- zustand文件定义了失败消息的数据结构, 调用recordRequest不填充reason属性会报错, 调用lastRequest时知道一定有reason属性  
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+`eslint` 
+- 语法检查  
+- 安装插件后, 把usestate写在if里会飘红  
 
-## Linting
+`prettier` 
+- 代码格式化  
+- 安装插件后, command+s保存时能自动格式化  
+---
+`vitest` 
+- 单元测试  
+- 点击test.ts文件的运行按钮运行单个接口测试
+- 点击package.json的test:unit命令运行全部接口测试
 
-Run `npm run lint` to check JavaScript, TypeScript, React Hooks, and Fast Refresh exports. Configure rules in `eslint.config.js`.
-
-## Backend API
-
-The home page sends `GET /api/test` when the button is clicked.
-During development, Vite proxies requests starting with `/api` to
-`http://localhost:8080`, keeping the request path intact.
-In production, route `/api` requests to the backend on the same origin.
+`playwright` 
+- 端到端测试  
+- 点击e2e.ts文件的运行按钮可以后台运行端到端测试
+- 点击package.json的test:e2e命令运行playwright浏览器, 然后可以可视化端到端测试    

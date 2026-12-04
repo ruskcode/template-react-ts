@@ -1,6 +1,7 @@
 import axios from "axios";
 import { useState } from "react";
 import { Alert, Button, Card, Flex, Typography } from "antd";
+import { requestTest } from "../api/backend";
 import { useRequestHistory } from "../stores/requestHistory";
 
 export function RequestPanel() {
@@ -10,17 +11,14 @@ export function RequestPanel() {
 
   const recordRequest = useRequestHistory((state) => state.recordRequest);
 
-  async function requestTest() {
+  async function handleRequest() {
     const startedAt = performance.now();
     setLoading(true);
     setResult(null);
     setError("");
 
     try {
-      const { data } = await axios.get<unknown>("/api/test", {
-        headers: { Accept: "text/plain, application/json" },
-        timeout: 10000,
-      });
+      const { data } = await requestTest();
       setResult(
         typeof data === "string" ? data : (JSON.stringify(data, null, 2) ?? ""),
       );
@@ -46,9 +44,9 @@ export function RequestPanel() {
           type="primary"
           loading={loading}
           disabled={loading}
-          onClick={requestTest}
+          onClick={handleRequest}
         >
-          向后端发送请求
+          你是谁
         </Button>
         <Flex vertical gap="small" role="status">
           <Typography.Text type="secondary">
