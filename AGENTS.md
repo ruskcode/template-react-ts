@@ -6,6 +6,7 @@
 
 - `src/main.tsx` 负责挂载 React 应用、启用 `StrictMode` 和加载全局样式。`src/App.tsx` 负责页面布局与组件组合。
 - `src/components/` 放可独立阅读的功能组件。沿用 PascalCase 文件名与同名具名导出，事件处理函数沿用 `handleRequest` 一类的命名。
+- 每个独立页面都在 `src/components/` 下使用单独的文件，即使只有一个按钮或一行文字。路由文件负责将路径映射到页面组件。
 - 后端请求优先按业务模块放在 `src/api/` 下的独立文件中，封装成可导入的方法。前端页面和 Vitest 测试引用同一个方法，例如从 `src/api/backend.ts` 复用 `requestTest`。浏览器端使用相对路径 `/api/…`，开发时由 `vite.config.ts` 转发到 `http://localhost:8080`。需要直接连接后端的测试可给同一个方法传入 `baseURL`。
 - `src/stores/` 放跨组件共享的 Zustand 状态和更新动作。
 
