@@ -1,8 +1,12 @@
-import { expect, it } from "vitest";
-import { requestTest } from "../src/api/backend";
+import { describe, expect, it } from "vitest";
+import { requestTest } from "../src/api/backend.ts";
 
-it("后端接口响应200", async () => {
-  const response = await requestTest("http://localhost:8080");
+describe("后端接口", () => {
+  it("响应状态码为 200", async () => {
+    const result = await requestTest("http://localhost:8080").catch((error) => ({
+      status: error.response?.status,
+    }));
 
-  expect(response.status).toBe(200);
-}, 12000);
+    expect(result.status).toBe(200);
+  }, 12000);
+});

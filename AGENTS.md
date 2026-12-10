@@ -15,10 +15,11 @@
 ## 统一规则
 
 - 仅在用户明确要求时才修改项目中的 `README.md`。
-- 代码尽量精简, 避免过度防御性编程。在用户输入、后端响应等边界做必要的校验，并处理可预见的失败。
+- 项目代码不使用 `throw` 主动抛出或重新抛出异常。
+- 写 Promise 的 `.catch()` 时，错误参数省略 `: unknown` 类型标注。处理 Axios 请求失败时，直接生成失败结果，省略仅用于重新抛出错误的 `if (!isAxiosError(error))` 判断。
 - 优先复用 `package.json` 中已声明的依赖。现有依赖无法满足需求时，说明需要新增的依赖名称、用途以及现有依赖无法满足需求的原因。
 - 优先使用 TypeScript（`.ts` 或 `.tsx`），仅在工具或运行环境要求 JavaScript 时使用 JavaScript。
-- 已有接口契约时沿用对应类型。响应结构不固定时沿用 Axios 默认类型。代码中避免显式标注 `any`。
+- 代码中避免显式标注 `any`。
 - 优先复用 Ant Design 的按钮、卡片和状态提示组件。项目的所有自定义样式都使用 Tailwind CSS 工具类，在组件的 `className` 中应用。禁止在独立的 CSS 文件中编写自定义样式。`src/index.css` 只保留 `@import "tailwindcss";`，用于加载 Tailwind。
 - 页面和组件布局优先使用 Flex。需要同时控制行与列、跨列或对齐多行列轨道时，如果 Flex 无法清晰实现所需布局，再使用 Grid。
 - 每行代码尽量不超过 100 个字符，Prettier 使用 `printWidth: 100`。长 JSX 属性和 Tailwind `className` 在可以安全断开的地方换行。Tailwind 类名只在完整类名之间换行，单个不可拆分的类名或字符串可以超出行宽。
